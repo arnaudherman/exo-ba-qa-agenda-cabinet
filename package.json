@@ -1,0 +1,10 @@
+{
+  "name": "exo-ba-qa-agenda-cabinet",
+  "version": "1.0.0",
+  "description": "Agenda d'un cabinet médical fictif : spécification, application et tests",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "node serve.mjs"
+  }
+}
