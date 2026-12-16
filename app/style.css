@@ -1,0 +1,100 @@
+:root {
+  --vert: #0f766e;
+  --vert-fonce: #115e59;
+  --rouge: #b91c1c;
+  --texte: #1f2937;
+  --gris: #6b7280;
+  --bord: #d1d5db;
+  --fond: #f3f4f6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--texte);
+  background: var(--fond);
+}
+
+header {
+  background: var(--vert);
+  color: #fff;
+  padding: 16px 24px;
+}
+header h1 { margin: 0; font-size: 22px; }
+header .note { margin: 2px 0 0; font-size: 14px; opacity: .85; }
+
+main {
+  max-width: 960px;
+  margin: 24px auto;
+  padding: 0 16px;
+  display: grid;
+  gap: 24px;
+}
+
+section {
+  background: #fff;
+  border: 1px solid var(--bord);
+  border-radius: 8px;
+  padding: 20px 24px;
+}
+section h2 { margin: 0 0 16px; font-size: 19px; }
+
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 20px;
+}
+.champ label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.champ.large, .actions { grid-column: 1 / -1; }
+
+input, select, textarea {
+  width: 100%;
+  font: inherit;
+  padding: 7px 10px;
+  border: 1px solid var(--bord);
+  border-radius: 6px;
+  background: #fff;
+}
+input:focus, select:focus, textarea:focus, button:focus-visible {
+  outline: 2px solid var(--vert);
+  outline-offset: 1px;
+}
+option:disabled { color: #9ca3af; }
+
+button {
+  font: inherit;
+  font-weight: 600;
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 18px;
+  cursor: pointer;
+  background: var(--vert);
+  color: #fff;
+}
+button:hover { background: var(--vert-fonce); }
+button.annuler { background: var(--rouge); padding: 4px 12px; font-size: 14px; }
+
+.erreurs { color: var(--rouge); margin: 14px 0 0; padding-left: 20px; }
+.erreurs:empty { display: none; }
+.confirmation { color: var(--vert-fonce); font-weight: 600; margin: 14px 0 0; }
+.confirmation:empty { display: none; }
+
+.recherche { max-width: 320px; margin-bottom: 12px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #e5e7eb; }
+th { font-size: 13px; color: var(--gris); text-transform: uppercase; letter-spacing: .03em; }
+
+.sr {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  form { grid-template-columns: 1fr; }
+}
