@@ -18,7 +18,7 @@ Compte rendu d'un atelier simulé avec le secrétariat d'un cabinet médical fic
 
 > « Il manque souvent le numéro de téléphone. Quand un médecin est malade, je ne peux pas prévenir les patients. »
 
-> « Le cabinet est ouvert du lundi au vendredi, de 8 h à 18 h, avec une pause à midi. Les consultations durent une demi-heure. »
+> « Le cabinet est ouvert du lundi au vendredi, de 8 h à 18 h, avec une pause de midi à 13 h 30. Les consultations durent une demi-heure, la dernière commence à 17 h 30. »
 
 ## Les problèmes à résoudre
 
