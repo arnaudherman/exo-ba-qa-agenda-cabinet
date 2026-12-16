@@ -35,6 +35,7 @@ Chaque scénario est relié à un critère d'acceptation et à une règle de ges
 | T25 | Annulation : ligne retirée, message, créneau de nouveau libre | Nominal | AC4.1, AC4.2 | | liste-et-annulation |
 | T26 | Recherche par nom et par prénom, sans tenir compte des majuscules | Nominal | AC5.1 | | liste-et-annulation |
 | T27 | Recherche sans résultat : message dédié ; recherche vidée : tout réapparaît | Nominal | AC5.2, AC5.3 | | liste-et-annulation |
+| T28 | Double clic sur « Réserver » : un seul rendez-vous, et la confirmation reste affichée (A01) | Robustesse | AC1.1 | | prise-de-rendez-vous |
 
 ## Matrice de traçabilité
 
@@ -52,7 +53,7 @@ Chaque exigence est couverte par au moins un test.
 | RG8 motif de 200 caractères au plus | T10 |
 | RG9 espaces ignorés | T03, T04 |
 | RG10 au moins une lettre | T11 |
-| AC1.1 à AC1.4 | T01, T04, T06, T08, T12 ; T02, T03 ; T05, T07, T09, T10, T11 ; T12 |
+| AC1.1 à AC1.4 | T01, T04, T06, T08, T12, T28 ; T02, T03 ; T05, T07, T09, T10, T11 ; T12 |
 | AC2.1 à AC2.5 | T13 ; T14, T15 ; T17, T18 ; T20 ; T16, T19, T21 |
 | AC3.1 à AC3.3 | T22 ; T23 ; T24 |
 | AC4.1, AC4.2 | T25 |
