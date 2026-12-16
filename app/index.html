@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agenda du cabinet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Agenda du cabinet</h1>
+    <p class="note">Données fictives</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="titre-form">
+      <h2 id="titre-form">Nouveau rendez-vous</h2>
+      <form id="form-rdv" novalidate>
+        <div class="champ">
+          <label for="prenom">Prénom</label>
+          <input id="prenom" name="prenom" type="text" autocomplete="off">
+        </div>
+        <div class="champ">
+          <label for="nom">Nom</label>
+          <input id="nom" name="nom" type="text" autocomplete="off">
+        </div>
+        <div class="champ">
+          <label for="naissance">Date de naissance</label>
+          <input id="naissance" name="naissance" type="date">
+        </div>
+        <div class="champ">
+          <label for="telephone">Téléphone</label>
+          <input id="telephone" name="telephone" type="tel" placeholder="079 123 45 67" autocomplete="off">
+        </div>
+        <div class="champ">
+          <label for="praticien">Praticien</label>
+          <select id="praticien" name="praticien">
+            <option value="">Choisir</option>
+          </select>
+        </div>
+        <div class="champ">
+          <label for="date">Date du rendez-vous</label>
+          <input id="date" name="date" type="date">
+        </div>
+        <div class="champ">
+          <label for="heure">Heure</label>
+          <select id="heure" name="heure">
+            <option value="">Choisir</option>
+          </select>
+        </div>
+        <div class="champ large">
+          <label for="motif">Motif (facultatif, 200 caractères au plus)</label>
+          <textarea id="motif" name="motif" rows="2"></textarea>
+        </div>
+        <div class="actions">
+          <button type="submit">Réserver</button>
+        </div>
+      </form>
+      <ul id="erreurs" class="erreurs" data-testid="erreurs" role="alert"></ul>
+      <p id="confirmation" class="confirmation" data-testid="confirmation" role="status"></p>
+    </section>
+
+    <section aria-labelledby="titre-liste">
+      <h2 id="titre-liste">Rendez-vous à venir</h2>
+      <div class="champ recherche">
+        <label for="recherche">Rechercher un patient</label>
+        <input id="recherche" type="search" placeholder="Nom ou prénom" autocomplete="off">
+      </div>
+      <p id="vide" data-testid="liste-vide" hidden></p>
+      <table id="liste" data-testid="liste-rdv" hidden>
+        <thead>
+          <tr><th>Date</th><th>Heure</th><th>Patient</th><th>Praticien</th><th>Motif</th><th><span class="sr">Action</span></th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
