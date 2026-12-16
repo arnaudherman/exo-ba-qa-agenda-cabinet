@@ -15,6 +15,7 @@ Le projet suit le cycle complet d'une fonctionnalité, du besoin exprimé par l'
 | Développement | [app/](app/) : HTML, CSS et JavaScript, sans framework |
 | Scénarios de test | [docs/scenarios-de-test.md](docs/scenarios-de-test.md) : 27 scénarios, matrice de traçabilité, techniques de test |
 | Tests automatisés | [tests/](tests/) : Playwright, joués à chaque push par GitHub Actions |
+| Test exploratoire | [docs/sessions-exploratoires.md](docs/sessions-exploratoires.md) : sessions avec charte ; [docs/anomalies.md](docs/anomalies.md) : journal d'anomalies avec preuves |
 
 La façon de travailler est décrite dans [docs/demarche.md](docs/demarche.md).
 
