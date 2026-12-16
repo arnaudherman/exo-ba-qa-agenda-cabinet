@@ -13,11 +13,19 @@ Le projet suit le cycle complet d'une fonctionnalité, du besoin exprimé par l'
 | Questions ouvertes | [docs/questions.md](docs/questions.md) : points à faire trancher par le cabinet |
 | Maquette | [docs/maquette.html](docs/maquette.html) : écran fil de fer annoté |
 | Développement | [app/](app/) : HTML, CSS et JavaScript, sans framework |
-| Scénarios de test | [docs/scenarios-de-test.md](docs/scenarios-de-test.md) : 27 scénarios, matrice de traçabilité, techniques de test |
+| Scénarios de test | [docs/scenarios-de-test.md](docs/scenarios-de-test.md) : 29 scénarios, matrice de traçabilité, techniques de test |
 | Tests automatisés | [tests/](tests/) : Playwright, joués à chaque push par GitHub Actions |
 | Test exploratoire | [docs/sessions-exploratoires.md](docs/sessions-exploratoires.md) : sessions avec charte ; [docs/anomalies.md](docs/anomalies.md) : journal d'anomalies avec preuves |
+| Bilan | [docs/bilan.md](docs/bilan.md) : couverture, anomalies corrigées, risques restants, décisions attendues |
 
 La façon de travailler est décrite dans [docs/demarche.md](docs/demarche.md).
+
+## En chiffres
+
+- 10 règles de gestion, 5 user stories, 17 critères d'acceptation
+- 29 scénarios de test, 35 exécutions automatisées, toutes vertes
+- 3 sessions de test exploratoire, 2 anomalies trouvées, corrigées et retestées
+- 9 questions ouvertes, à faire trancher par le cabinet
 
 ## Lancer le projet
 
@@ -36,7 +44,8 @@ Pour fixer la date du jour, ajouter `?today=AAAA-MM-JJ` à l'adresse, par exempl
 ## Structure
 
 ```
-docs/       besoin, démarche, spécification, questions, maquette, scénarios
+docs/       besoin, démarche, spécification, questions, maquette, scénarios,
+            sessions exploratoires, anomalies (avec preuves), bilan
 app/        application (regles.js : règles de gestion ; app.js : interface)
 tests/      tests Playwright
 serve.mjs   serveur statique sans dépendance
