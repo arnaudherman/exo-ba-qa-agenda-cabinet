@@ -5,6 +5,11 @@
   "private": true,
   "license": "MIT",
   "scripts": {
-    "start": "node serve.mjs"
+    "start": "node serve.mjs",
+    "test": "playwright test",
+    "rapport": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
   }
 }
