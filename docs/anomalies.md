@@ -40,4 +40,7 @@ Chaque anomalie est un écart à une règle ou à un critère écrit de la [spé
 | Conséquence | Le message dit oui, la liste semble dire non : la secrétaire peut douter et réserver une seconde fois. |
 | Gravité | Mineure |
 | Preuve | [preuves/A02-recherche.jpg](preuves/A02-recherche.jpg) |
-| Statut | Ouverte |
+| Cause | La liste réaffichée après la réservation garde le filtre de recherche en cours. |
+| Correction | Après une réservation réussie, la recherche est vidée comme le formulaire (AC1.4). La liste complète s'affiche. |
+| Retest | 16.12.2026, recherche « Rochat », puis réservation de Lina Favre le 22.12.2026 à 11:00 : recherche vidée, rendez-vous visible. Conforme. |
+| Statut | Corrigée (T29) |
