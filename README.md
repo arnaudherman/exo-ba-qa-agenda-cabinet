@@ -4,6 +4,8 @@ Exercice de Business Analysis et de test logiciel sur un cas concret : l'agenda 
 
 Le projet suit le cycle complet d'une fonctionnalité, du besoin exprimé par l'utilisateur jusqu'aux tests automatisés. Toutes les données sont fictives.
 
+**Démo en ligne** : [l'agenda](https://arnaudherman.github.io/exo-ba-qa-agenda-cabinet/) et [la maquette](https://arnaudherman.github.io/exo-ba-qa-agenda-cabinet/maquette.html). Les rendez-vous sont enregistrés dans le navigateur, rien n'est envoyé.
+
 ## La démarche
 
 | Étape | Livrable |
@@ -49,4 +51,5 @@ docs/       besoin, démarche, spécification, questions, maquette, scénarios,
 app/        application (regles.js : règles de gestion ; app.js : interface)
 tests/      tests Playwright
 serve.mjs   serveur statique sans dépendance
+.github/    CI des tests et publication de la démo
 ```
