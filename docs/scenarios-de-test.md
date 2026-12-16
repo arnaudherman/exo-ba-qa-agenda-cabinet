@@ -67,3 +67,14 @@ Chaque exigence est couverte par au moins un test.
   - 200 et 201 caractères pour le motif ;
   - un champ fait seulement d'espaces.
 - **Robustesse** : T16, T19 et T21 réactivent à la main un créneau grisé avant d'envoyer le formulaire. Ils vérifient que la règle est aussi contrôlée à l'enregistrement, pas seulement dans l'interface.
+
+## Vérification des tests eux-mêmes
+
+Un test ne vaut que s'il échoue quand la règle est cassée. Deux règles ont été cassées volontairement, l'une après l'autre, puis rétablies :
+
+| Règle cassée | Test qui a échoué | Autres tests |
+|---|---|---|
+| Contrôle du week-end retiré de l'enregistrement (RG3) | T21 | 32 verts |
+| Contrôle de la double réservation retiré de l'enregistrement (RG5) | T16 | 32 verts |
+
+Dans les deux cas, seul le test de robustesse prévu a échoué. Il vérifie bien la règle côté enregistrement, au-delà de l'interface.
