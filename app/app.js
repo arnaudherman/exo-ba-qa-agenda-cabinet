@@ -1,5 +1,5 @@
 // Interface de l'agenda : prise de rendez-vous (US1), créneaux libres (US2)
-// et rendez-vous à venir (US3). Les règles sont dans regles.js.
+// rendez-vous à venir (US3) et annulation (US4). Les règles sont dans regles.js.
 
 const CLE_STOCKAGE = 'agenda-cabinet.rendez-vous';
 
@@ -63,7 +63,24 @@ function ligneRendezVous(r) {
     td.textContent = texte;
     tr.append(td);
   }
+  const cellule = document.createElement('td');
+  const bouton = document.createElement('button');
+  bouton.type = 'button';
+  bouton.className = 'annuler';
+  bouton.textContent = 'Annuler';
+  bouton.setAttribute('aria-label', `Annuler le rendez-vous de ${r.prenom} ${r.nom} le ${formatDate(r.date)} à ${r.heure}`);
+  bouton.addEventListener('click', () => annuler(r.id));
+  cellule.append(bouton);
+  tr.append(cellule);
   return tr;
+}
+
+// US4 : l'annulation libère le créneau.
+function annuler(id) {
+  enregistrer(charger().filter(r => r.id !== id));
+  confirmation.textContent = 'Le rendez-vous a été annulé.';
+  majCreneaux();
+  afficherListe();
 }
 
 function afficherListe() {
