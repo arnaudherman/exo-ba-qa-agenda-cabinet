@@ -100,3 +100,11 @@ test('T12 le formulaire est vidé après une réservation', async ({ page }) => 
   await expect(page.getByLabel('Praticien')).toHaveValue('');
   await expect(page.getByLabel('Heure')).toHaveValue('');
 });
+
+test('T28 un double clic sur « Réserver » enregistre une fois et garde la confirmation (A01)', async ({ page }) => {
+  await remplir(page);
+  await page.getByRole('button', { name: 'Réserver' }).dblclick();
+  await expect(page.getByTestId('confirmation')).toContainText('Rendez-vous confirmé pour Camille Rochat');
+  await expect(page.getByTestId('erreurs')).toBeEmpty();
+  await expect(page.getByTestId('ligne-rdv')).toHaveCount(1);
+});

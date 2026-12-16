@@ -125,6 +125,12 @@ form.addEventListener('submit', (evenement) => {
   afficherListe();
 });
 
+// A01 : le second clic d'un double clic renvoyait le formulaire, déjà vidé, et
+// remplaçait la confirmation par des erreurs. Seul le premier clic compte.
+form.querySelector('button[type="submit"]').addEventListener('click', (evenement) => {
+  if (evenement.detail > 1) evenement.preventDefault();
+});
+
 champPraticien.addEventListener('change', majCreneaux);
 champDate.addEventListener('change', majCreneaux);
 champRecherche.addEventListener('input', afficherListe);

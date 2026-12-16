@@ -23,7 +23,10 @@ Chaque anomalie est un écart à une règle ou à un critère écrit de la [spé
 | Conséquence | La secrétaire croit que la réservation a échoué et la reprend, ou rappelle le patient pour rien. |
 | Gravité | Majeure |
 | Preuve | [preuves/A01-double-clic.jpg](preuves/A01-double-clic.jpg) |
-| Statut | Ouverte |
+| Cause | Le premier clic enregistre et vide le formulaire ; le second envoie le formulaire vide. |
+| Correction | Seul le premier clic d'une série sur « Réserver » est pris en compte. |
+| Retest | 16.12.2026, mêmes étapes dans Chrome : confirmation affichée, un seul rendez-vous. Conforme. |
+| Statut | Corrigée (T28) |
 
 ## A02, un rendez-vous confirmé n'apparaît pas dans la liste quand une recherche est en cours
 
