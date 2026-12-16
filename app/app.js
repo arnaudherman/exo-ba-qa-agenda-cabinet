@@ -1,5 +1,5 @@
 // Interface de l'agenda : prise de rendez-vous (US1), créneaux libres (US2)
-// rendez-vous à venir (US3) et annulation (US4). Les règles sont dans regles.js.
+// rendez-vous à venir (US3), annulation (US4) et recherche (US5). Les règles sont dans regles.js.
 
 const CLE_STOCKAGE = 'agenda-cabinet.rendez-vous';
 
@@ -25,6 +25,7 @@ const confirmation = document.getElementById('confirmation');
 const corpsListe = document.querySelector('#liste tbody');
 const tableau = document.getElementById('liste');
 const messageVide = document.getElementById('vide');
+const champRecherche = document.getElementById('recherche');
 const today = aujourdhui();
 
 champDate.min = today;
@@ -83,12 +84,15 @@ function annuler(id) {
   afficherListe();
 }
 
+// US5 : filtre sur le prénom et le nom, sans tenir compte des majuscules.
 function afficherListe() {
-  const rdvs = rendezVousAVenir();
+  const filtre = champRecherche.value.trim().toLowerCase();
+  const rdvs = rendezVousAVenir()
+    .filter(r => !filtre || `${r.prenom} ${r.nom}`.toLowerCase().includes(filtre));
   corpsListe.replaceChildren(...rdvs.map(ligneRendezVous));
   tableau.hidden = rdvs.length === 0;
   messageVide.hidden = rdvs.length > 0;
-  messageVide.textContent = 'Aucun rendez-vous.';
+  messageVide.textContent = filtre ? 'Aucun rendez-vous pour cette recherche.' : 'Aucun rendez-vous.';
 }
 
 function afficherErreurs(erreurs) {
@@ -123,6 +127,7 @@ form.addEventListener('submit', (evenement) => {
 
 champPraticien.addEventListener('change', majCreneaux);
 champDate.addEventListener('change', majCreneaux);
+champRecherche.addEventListener('input', afficherListe);
 
 majCreneaux();
 afficherListe();
