@@ -121,6 +121,9 @@ form.addEventListener('submit', (evenement) => {
     `Rendez-vous confirmé pour ${demande.prenom} ${demande.nom} le ${formatDate(demande.date)} ` +
     `à ${demande.heure} avec ${nomPraticien(demande.praticien)}.`;
   form.reset();
+  // A02 : la recherche est vidée elle aussi, sinon le rendez-vous confirmé
+  // pouvait être masqué par le filtre en cours.
+  champRecherche.value = '';
   majCreneaux();
   afficherListe();
 });
