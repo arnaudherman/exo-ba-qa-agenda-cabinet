@@ -57,3 +57,12 @@ test('T27 une recherche sans résultat le dit ; vider la recherche réaffiche to
   await recherche.fill('');
   await expect(patients(page)).toHaveText(['Camille Rochat', 'Noé Berset']);
 });
+
+// A02 : échec attendu tant que l'anomalie n'est pas corrigée.
+test.fail('T29 un rendez-vous confirmé apparaît dans la liste même si une recherche était en cours (A02)', async ({ page }) => {
+  await reserver(page, { prenom: 'Camille', nom: 'Rochat', heure: '09:00' });
+  await page.getByLabel('Rechercher un patient').fill('Rochat');
+  await reserver(page, { prenom: 'Lina', nom: 'Favre', heure: '10:30' });
+  await expect(page.getByTestId('confirmation')).toContainText('Rendez-vous confirmé pour Lina Favre');
+  await expect(patients(page)).toContainText(['Lina Favre']);
+});
